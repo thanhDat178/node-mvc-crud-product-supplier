@@ -7,7 +7,7 @@ exports.index = async (req, res) => {
 };
 
 exports.newForm = async (req, res) => {
-  const suppliers = await Supplier.find();
+  const suppliers = await Supplier.find(); // để chọn supplier khi tạo product
   res.render('products/new', { suppliers });
 };
 
@@ -39,4 +39,10 @@ exports.update = async (req, res) => {
 exports.delete = async (req, res) => {
   await Product.findByIdAndDelete(req.params.id);
   res.redirect('/products');
+};
+exports.index = async (req, res) => {
+  const products = await Product.find()
+    .populate('supplierId') // populate để lấy thông tin supplier
+    .sort({ createdAt: -1 });
+  res.render('products/index', { products });
 };

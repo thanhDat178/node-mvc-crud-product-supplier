@@ -6,7 +6,7 @@ router.get('/', productController.index);
 router.get('/new', productController.newForm);
 router.post('/', productController.create);
 router.get('/:id/edit', productController.editForm);
-router.put('/:id', productController.update);
-router.delete('/:id', productController.delete);
+router.post('/:id', productController.update);
+router.post('/:id/delete', productController.delete);
 
 module.exports = router;
